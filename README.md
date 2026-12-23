@@ -1,52 +1,53 @@
-# PC-4354 · H6 | Uniform decay of d-wave pair correlations
+# PC-4354 · H6 | Uniform d-wave pair decay from an eight-site inequality
 
-[Proof (13 pages)](submission/H6.pdf) · [TeX](submission/H6.tex) · [Check output](check_output.txt) · [Work log](log.md) · [Block H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6)
+[Proof of the improvement](eight/README.md) · [Weighted moment identities](Extension.md) · [Limits of the relaxation](eight/OBSTRUCTION.md) · [Exact check output](check_output.txt) · [Research log](log.md)
 
-For the square-lattice Hubbard model with nearest-neighbor hopping 1 and repulsion 8, on even periodic squares in the canonical Gibbs ensemble, the proposed bound is
+This is a partial result for [Physics Commons PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/), [2D Hubbard block H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6). It builds on [submission #5393](https://github.com/OpenRSI-Foundation/physics-commons/issues/5393) and its [v1 materials](https://github.com/fykuang02/PC-4354-H6/tree/v1). The second target at $T=0.25$ remains open.
+
+With hopping one and onsite repulsion eight on even periodic squares, the full equal-time correlation in the canonical ensemble satisfies
 
 $$
 |\langle\Delta_i^\dagger\Delta_j\rangle|
-\le C(1+r)^{-400\min(T,7/20)/(151\pi)} .
+\le C(1+r)^{-4\min(T,7/20)/(\pi\kappa)},\qquad
+\kappa=\frac{3113809114477157622801}{2147483648000000000000}.
 $$
 
-Here $r$ is the distance between closest periodic images. The normalization of $\Delta$ is on page 1. The constant is independent of size, particle counts and positive temperature. The proof allows fixed total number or fixed counts for each spin, including density $7/8$ on every compatible square.
+The normalization is on page 1 of the [original note](submission/H6.pdf). The constant is independent of size, particle counts and positive temperature. The argument includes hole doping $1/8$ on compatible lattices.
 
-| Argument | Sufficient temperature for exponent 1/4 | At T = 0.35 | At T = 0.25 |
-|---|---:|---:|---:|
-| Sections 1–5, all real U | $1/\pi$ | 0.27489 | 0.19635 |
-| Four orbitals, U = 8 | $\pi/10$ | 0.27852 | 0.19894 |
-| Six orbitals and spectral moments, U = 8 | $151\pi/1600$ | 0.29512 | 0.21080 |
+| Version | Sufficient temperature for exponent $1/4$ | Guaranteed exponent at $T=0.25$ |
+|---|---:|---:|
+| v1, six orbitals | $151\pi/1600\approx0.296488$ | 0.21080 |
+| v2, six orbitals and eight sites | $\pi\kappa/16\approx0.284703$ | 0.219527 |
 
-The strongest threshold is about **0.29649**, meeting the first H6 target. The second target at 0.25 is open here. No physical transition temperature or zero-temperature order follows. This is a partial result on [Physics Commons PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/) for expert review under H6.
+## Review guide
 
-## Where to check the argument
+1. The [original note](submission/H6.tex) in the unchanged submission directory provides the canonical finite-volume argument, the angular estimate and the spectral lemma. Its Section 11 addresses only the original relaxation.
+2. [The extension](Extension.md) derives the additional six-orbital moments. [The new proof](eight/README.md) couples these moments to a positive joint density matrix on all eight sites of two adjacent stars. It uses 74 product equalities and 28 stationarity equations, with a polynomial inequality over the whole frequency axis.
+3. The [integer basis](eight/full/README.md) covers the full 65,536-dimensional Fock space. Independent permutation symmetries of the two outer triples reduce the largest block to dimension 524.
+4. The [feasible point](eight/OBSTRUCTION.md) has $K>1.391>4/\pi$ under this precise finite relaxation. It violates two further parity conditions. The obstruction leaves open the use of stronger consistency conditions and makes no claim about a physical transition temperature.
 
-- Sections 2–4 use Koma–Tasaki complex rotations. Translating both centers after splitting the bonds into matchings permits a uniform heat equation bound for the angular term. No symmetry is assumed for the perturbed Gibbs state.
-- Section 5 gives an entirely analytic proof for the first row. Section 6 supplies a local commutator identity and a separate four-orbital estimate.
-- Sections 7–10 prove the strongest bound. The finite-volume frequency argument works on the full Fock space with the canonical projection in the trace. An exact six-orbital inequality and a global polynomial inequality in band energy and frequency reduce the radial coefficient to at most $158288955408243/104857600000000 < 151/100$. The rounded rational coefficient is used throughout the statement.
-- Section 11 and [the supplementary derivation](submission/obstruction.md) give independent evidence about the method's limitations. A feasible moment point at $27/20$ rules out reaching $4/\pi$ solely from the specified relaxation. The point is not claimed to be a Hubbard Gibbs state.
+## Reproduction
 
-## Reproduce
+Run in the repository root with Python 3.10 or later. No solver or network is needed. The first five programs verify the original finite certificates. The last command runs the six new checks, including every spin-count and permutation sector of the eight-site inequality.
 
-Run from the repository root with Python 3.10 or later. All five programs use only the standard library.
+~~~text
+python -B -S submission/verify_star.py
+python -B -S submission/audit.py
+python -B -S submission/verify_six.py
+python -B -S submission/verify_envelope.py
+python -B -S submission/obstruction_verify.py
+python -B -S eight/replay.py
+~~~
 
-```sh
-python -B submission/verify_star.py
-python -B submission/audit.py
-python -B submission/verify_six.py
-python -B submission/verify_envelope.py
-python -B submission/obstruction_verify.py
-```
+Compare with [check_output.txt](check_output.txt), which adds section headings for the two versions. A further optional check, run as python -B eight/full/audit8.py with NumPy and SciPy, constructs the fermion operators directly on all 16 modes.
 
-The first two scripts concern the four-orbital comparison only. The third checks all 4,096 integer pivots in 49 blocks. The fourth checks 136 Bernstein boxes and the exact band average. The last reads [rational input data](submission/obstruction_data.py) and checks 144 positive definite Hankel coefficient matrices for the limitation in Section 11. Rounded decimals are for orientation only. All certificate decisions use integers or exact fractions. These local tests do not verify the entire mathematical argument.
+The programs verify finite certificates. The analytic steps are submitted for expert review under H6. The parent Lean checker concerns a distinct ground-state statement at repulsion ten and hole doping $1/6$.
 
-To typeset the included PDF, use `tectonic --untrusted submission/H6.tex`. A TeX installation may need to fetch standard packages and fonts on the first run.
+## Sources and disclosure
 
-## Sources
-
-- [Physics Commons PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/) and [2D Hubbard block H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6).
-- [Koma and Tasaki](https://arxiv.org/abs/cond-mat/9709068), especially equations (17)–(20) and notes [9] and [10].
+- [H6 statement](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6) and [PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/).
+- [Koma and Tasaki](https://arxiv.org/abs/cond-mat/9709068), especially equations (17)–(20) and notes 9–10.
 - [Benassi, Fröhlich and Ueltschi](https://arxiv.org/abs/1612.02478), Section 6.
-- [Su and Suzuki](https://arxiv.org/abs/cond-mat/9801243), for background on d-wave long-range order.
+- [Su and Suzuki](https://arxiv.org/abs/cond-mat/9801243), for background on d-wave order.
 
-Research draft prepared with OpenAI Codex (GPT-6) and parallel Codex agents. The proofs and priority have not been independently confirmed by Physics Commons. The parent Lean milestone concerns a different zero-temperature problem at repulsion 10 and hole doping 1/6.
+Prepared with OpenAI Codex (GPT-6) and parallel agents. The [log](log.md) is a research summary. This version awaits external expert review.

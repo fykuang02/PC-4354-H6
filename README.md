@@ -1,8 +1,14 @@
-# PC-4354 · H6 | Uniform d-wave pair decay from an eight-site inequality
+# PC-4354 · H6 | Pair decay at and above T = 0.24983
+
+[Read the v3 proof](spin-window/README.md) · [Adjacent spin projections](spin-window/spin_limit/RATIO.md) · [Reproduction and results](spin-window/check_output.txt) · [Research log](spin-window/log.md)
+
+At $U/t=8$ on even periodic squares, the v3 estimate gives decay exponent at least $0.250125$ for $T\ge0.24983$ at fixed total particle count, in the grand canonical ensemble and with both spin counts fixed in a positive window $|N_\uparrow-N_\downarrow|\le\epsilon L^2$. The width is nonexplicit. This is a partial result for [H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6). It builds on Jiewen Wang's [#6249](https://github.com/OpenRSI-Foundation/physics-commons/issues/6249) and the earlier [#5393](https://github.com/OpenRSI-Foundation/physics-commons/issues/5393) and [#5449](https://github.com/OpenRSI-Foundation/physics-commons/issues/5449). Please use the [v3 directory](spin-window/README.md) for the complete argument, scope and commands. The original releases remain available at [v1](https://github.com/fykuang02/PC-4354-H6/tree/v1) and [v2](https://github.com/fykuang02/PC-4354-H6/tree/v2).
+
+## Previous result in v2 for unrestricted fixed spin counts
 
 [Proof of the improvement](eight/README.md) · [Weighted moment identities](Extension.md) · [Limits of the relaxation](eight/OBSTRUCTION.md) · [Exact check output](check_output.txt) · [Research log](log.md)
 
-This is a partial result for [Physics Commons PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/), [2D Hubbard block H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6). It builds on [submission #5393](https://github.com/OpenRSI-Foundation/physics-commons/issues/5393) and its [v1 materials](https://github.com/fykuang02/PC-4354-H6/tree/v1). The second target at $T=0.25$ remains open.
+This is a partial result for [Physics Commons PC-4354](https://openrsi.foundation/openrsi-physics/commons/p/PC-004354/), [2D Hubbard block H6](https://openrsi.foundation/openrsi-physics/hubbard-2d/#H6). It builds on [submission #5393](https://github.com/OpenRSI-Foundation/physics-commons/issues/5393) and its [v1 materials](https://github.com/fykuang02/PC-4354-H6/tree/v1). The v2 estimate alone does not reach $T=0.25$.
 
 With hopping one and onsite repulsion eight on even periodic squares, the full equal-time correlation in the canonical ensemble satisfies
 
@@ -50,4 +56,4 @@ The programs verify finite certificates. The analytic steps are submitted for ex
 - [Benassi, Fröhlich and Ueltschi](https://arxiv.org/abs/1612.02478), Section 6.
 - [Su and Suzuki](https://arxiv.org/abs/cond-mat/9801243), for background on d-wave order.
 
-Prepared with OpenAI Codex (GPT-6) and parallel agents. The [log](log.md) is a research summary. This version awaits external expert review.
+Prepared with OpenAI Codex (GPT-6) and parallel agents. The [log](log.md) is a research summary. The linked v2 issue records the review status.

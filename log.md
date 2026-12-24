@@ -1,3 +1,5 @@
+For v3 see the [24 December work log](spin-window/log.md). The previous v2 log follows.
+
 # H6 follow-up research log
 
 All times are on 23 December 2026 in UTC+8. This is a summary of the research steps and verification runs. The [v1 work log](https://github.com/fykuang02/PC-4354-H6/blob/v1/log.md) covers the original argument. A full redacted session export is outside this release and would be needed for grade A inclusion.

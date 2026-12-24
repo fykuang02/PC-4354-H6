@@ -1,3 +1,6 @@
+For v3 see spin-window/check_output.txt and spin-window/review/replay_output.txt.
+The previous v2 check output follows.
+
 == v1 foundation ==
 Checked 25 spin sectors with 256 positive leading minors.
 Sylvester's criterion gives M < (19/20) I on the full four-orbital space.
